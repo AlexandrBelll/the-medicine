@@ -65,55 +65,55 @@ get_header(); ?>
             ?>
         </header><!-- .page-header -->
 
-        <form method="GET" action="<?php echo esc_url(home_url('/doctors')); ?>" class="filter-form">
-            <div class="filters">
-                <label for="specialization-filter">Специализация:</label>
-                <select name="specialization" id="specialization-filter">
-                    <option value="">Любая</option>
-                    <?php
-                    $terms = get_terms([
-                        'taxonomy' => 'specialization',
-                        'hide_empty' => false,
-                    ]);
-                    foreach ($terms as $term) : ?>
-                        <option value="<?php echo $term->slug; ?>" <?php selected(isset($_GET['specialization']) && $_GET['specialization'] == $term->slug); ?>>
-                            <?php echo $term->name; ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
+		<form method="GET" action="<?php echo esc_url(get_post_type_archive_link('doctor')); ?>" class="filter-form">
+			<div class="filters">
+				<label for="specialization-filter">Специализация:</label>
+				<select name="specialization" id="specialization-filter">
+					<option value="">Любая</option>
+					<?php
+					$terms = get_terms([
+						'taxonomy' => 'specialization',
+						'hide_empty' => false,
+					]);
+					foreach ($terms as $term) : ?>
+						<option value="<?php echo $term->slug; ?>" <?php selected(isset($_GET['specialization']) && $_GET['specialization'] == $term->slug); ?>>
+							<?php echo $term->name; ?>
+						</option>
+					<?php endforeach; ?>
+				</select>
 
-                <label for="city-filter">Город:</label>
-                <select name="city" id="city-filter">
-                    <option value="">Любой</option>
-                    <?php
-                    $cities = get_terms([
-                        'taxonomy' => 'city',
-                        'hide_empty' => false,
-                    ]);
-                    foreach ($cities as $city) : ?>
-                        <option value="<?php echo $city->slug; ?>" <?php selected(isset($_GET['city']) && $_GET['city'] == $city->slug); ?>>
-                            <?php echo $city->name; ?>
-                        </option>
-                    <?php endforeach; ?>
-                </select>
+				<label for="city-filter">Город:</label>
+				<select name="city" id="city-filter">
+					<option value="">Любой</option>
+					<?php
+					$cities = get_terms([
+						'taxonomy' => 'city',
+						'hide_empty' => false,
+					]);
+					foreach ($cities as $city) : ?>
+						<option value="<?php echo $city->slug; ?>" <?php selected(isset($_GET['city']) && $_GET['city'] == $city->slug); ?>>
+							<?php echo $city->name; ?>
+						</option>
+					<?php endforeach; ?>
+				</select>
 
-                <label for="sort-filter">Сортировка:</label>
-                <select name="sort" id="sort-filter">
-                    <option value="" <?php selected(!isset($_GET['sort'])); ?>>Любая</option>
-                    <option value="rating_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'rating_desc'); ?>>
-                        По рейтингу ↓
-                    </option>
-                    <option value="price_asc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'price_asc'); ?>>
-                        По цене ↑
-                    </option>
-                    <option value="experience_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'experience_desc'); ?>>
-                        По стажу ↓
-                    </option>
-                </select>
+				<label for="sort-filter">Сортировка:</label>
+				<select name="sort" id="sort-filter">
+					<option value="" <?php selected(!isset($_GET['sort'])); ?>>Любая</option>
+					<option value="rating_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'rating_desc'); ?>>
+						По рейтингу ↓
+					</option>
+					<option value="price_asc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'price_asc'); ?>>
+						По цене ↑
+					</option>
+					<option value="experience_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'experience_desc'); ?>>
+						По стажу ↓
+					</option>
+				</select>
 
-                <button type="submit">Применить фильтры</button>
-            </div>
-        </form>
+				<button type="submit">Применить фильтры</button>
+			</div>
+		</form>
 
         <div class="doctor-list">
             <?php
