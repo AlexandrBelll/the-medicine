@@ -36,3 +36,13 @@
     text-align: center;
     padding: 1rem;
 }
+.filters {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+article {
+    margin-bottom: 1rem;
+}

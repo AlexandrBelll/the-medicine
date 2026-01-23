@@ -13,9 +13,9 @@ get_header(); ?>
     $paged = (get_query_var('paged')) ? get_query_var('paged') : 1;
 
     $query_args = array(
-        'post_type'      => 'doctor',     
-        'posts_per_page' => 9,             
-        'paged'          => $paged,        
+        'post_type'      => 'doctor',      
+        'posts_per_page' => 9,              
+        'paged'          => $paged,         
     );
 
     if (isset($_GET['specialization'])) {
@@ -34,25 +34,40 @@ get_header(); ?>
         );
     }
 
-    if (isset($_GET['sort'])) {
-        switch ($_GET['sort']) {
-            case 'rating_desc':
-                $query_args['meta_key'] = 'doctor_rating';
-                $query_args['orderby'] = 'meta_value_num';
-                $query_args['order'] = 'DESC';
-                break;
-            case 'price_asc':
-                $query_args['meta_key'] = 'doctor_price_from';
-                $query_args['orderby'] = 'meta_value_num';
-                $query_args['order'] = 'ASC';
-                break;
-            case 'experience_desc':
-                $query_args['meta_key'] = 'doctor_experience';
-                $query_args['orderby'] = 'meta_value_num';
-                $query_args['order'] = 'DESC';
-                break;
-        }
-    }
+	if (isset($_GET['sort'])) {
+		switch ($_GET['sort']) {
+			case 'rating_desc':
+				$query_args['meta_key'] = 'doctor_rating';
+				$query_args['orderby'] = 'meta_value_num';
+				$query_args['order'] = 'DESC';
+				break;
+			case 'rating_asc':
+				$query_args['meta_key'] = 'doctor_rating';
+				$query_args['orderby'] = 'meta_value_num';
+				$query_args['order'] = 'ASC';
+				break;
+			case 'price_asc':
+				$query_args['meta_key'] = 'doctor_price_from';
+				$query_args['orderby'] = 'meta_value_num';
+				$query_args['order'] = 'ASC';
+				break;
+			case 'price_desc':
+				$query_args['meta_key'] = 'doctor_price_from';
+				$query_args['orderby'] = 'meta_value_num';
+				$query_args['order'] = 'DESC';
+				break;
+			case 'experience_desc':
+				$query_args['meta_key'] = 'doctor_experience';
+				$query_args['orderby'] = 'meta_value_num';
+				$query_args['order'] = 'DESC';
+				break;
+			case 'experience_asc':
+				$query_args['meta_key'] = 'doctor_experience';
+				$query_args['orderby'] = 'meta_value_num';
+				$query_args['order'] = 'ASC';
+				break;
+		}
+	}
 
     $doctor_query = new WP_Query($query_args);
 
@@ -100,15 +115,30 @@ get_header(); ?>
 				<label for="sort-filter">Сортировка:</label>
 				<select name="sort" id="sort-filter">
 					<option value="" <?php selected(!isset($_GET['sort'])); ?>>Любая</option>
-					<option value="rating_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'rating_desc'); ?>>
-						По рейтингу ↓
-					</option>
-					<option value="price_asc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'price_asc'); ?>>
-						По цене ↑
-					</option>
-					<option value="experience_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'experience_desc'); ?>>
-						По стажу ↓
-					</option>
+					<optgroup label="Рейтинг">
+						<option value="rating_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'rating_desc'); ?>>
+							По рейтингу ↓
+						</option>
+						<option value="rating_asc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'rating_asc'); ?>>
+							По рейтингу ↑
+						</option>
+					</optgroup>
+					<optgroup label="Цена">
+						<option value="price_asc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'price_asc'); ?>>
+							По цене ↑
+						</option>
+						<option value="price_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'price_desc'); ?>>
+							По цене ↓
+						</option>
+					</optgroup>
+					<optgroup label="Стаж">
+						<option value="experience_desc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'experience_desc'); ?>>
+							По стажу ↓
+						</option>
+						<option value="experience_asc" <?php selected(isset($_GET['sort']) && $_GET['sort'] == 'experience_asc'); ?>>
+							По стажу ↑
+						</option>
+					</optgroup>
 				</select>
 
 				<button type="submit">Применить фильтры</button>
@@ -158,6 +188,7 @@ get_header(); ?>
         </div>
 
         <?php
+
         $pagination_args = [];
         if (isset($_GET['specialization'])) {
             $pagination_args['specialization'] = $_GET['specialization'];
@@ -182,6 +213,7 @@ get_header(); ?>
         <p><?php _e('Врачей не найдено.', 'medicine-theme'); ?></p>
 
     <?php endif; ?>
+	
 
 </main><!-- #main -->
 

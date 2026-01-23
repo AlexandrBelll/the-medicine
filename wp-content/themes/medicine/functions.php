@@ -327,13 +327,17 @@ function render_doctor_metabox($post) {
 }
 
 function save_doctor_metadata($post_id) {
-
     if (!isset($_POST['doctor_fields_nonce']) || !wp_verify_nonce($_POST['doctor_fields_nonce'], basename(__FILE__))) return;
 
     if ('doctor' === $_POST['post_type'] && current_user_can('edit_post', $post_id)) {
-        update_post_meta($post_id, 'doctor_experience', sanitize_text_field($_POST['doctor_experience']));
-        update_post_meta($post_id, 'doctor_price_from', sanitize_text_field($_POST['doctor_price_from']));
-        update_post_meta($post_id, 'doctor_rating', intval($_POST['doctor_rating']));
+
+        $experience = absint(sanitize_text_field($_POST['doctor_experience']));
+        $price_from = floatval(sanitize_text_field($_POST['doctor_price_from']));
+        $rating = intval(sanitize_text_field($_POST['doctor_rating']));
+
+        update_post_meta($post_id, 'doctor_experience', $experience);
+        update_post_meta($post_id, 'doctor_price_from', $price_from);
+        update_post_meta($post_id, 'doctor_rating', $rating);
     }
 }
 add_action('save_post', 'save_doctor_metadata');
