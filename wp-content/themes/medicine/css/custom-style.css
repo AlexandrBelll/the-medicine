@@ -1,0 +1,38 @@
+.container,
+.site-main
+{
+    margin: 0 auto;
+    max-width: 1240px;
+    padding-inline: 20px;
+}
+.site-header,
+.site-footer{
+    padding: 25px 20px;
+    background-color: #f00f0f3d;
+}
+.nav-menu {
+    gap: 20px;
+}
+.site-branding,
+.header-top {
+    display: flex;
+    gap: 20px;
+}
+.site-title,
+.site-description {
+	margin: 0;
+}
+.doctor-list {
+    display: flex;
+	justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+.doctor-card__description {
+    display: flex;
+    flex-direction: column;
+}
+.pagination {
+    text-align: center;
+    padding: 1rem;
+}
