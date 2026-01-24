@@ -18,7 +18,7 @@ get_header(); ?>
         'paged'          => $paged,         
     );
 
-    if (isset($_GET['specialization'])) {
+    if (!empty($_GET['specialization'])) {
         $query_args['tax_query'][] = array(
             'taxonomy' => 'specialization',
             'field'    => 'slug',
@@ -26,7 +26,7 @@ get_header(); ?>
         );
     }
 
-    if (isset($_GET['city'])) {
+    if (!empty($_GET['city'])) {
         $query_args['tax_query'][] = array(
             'taxonomy' => 'city',
             'field'    => 'slug',
@@ -34,7 +34,7 @@ get_header(); ?>
         );
     }
 
-	if (isset($_GET['sort'])) {
+	if (!empty($_GET['sort'])) {
 		switch ($_GET['sort']) {
 			case 'rating_desc':
 				$query_args['meta_key'] = 'doctor_rating';
@@ -82,6 +82,7 @@ get_header(); ?>
 
 		<form method="GET" action="<?php echo esc_url(get_post_type_archive_link('doctor')); ?>" class="filter-form">
 			<div class="filters">
+				<input type="hidden" name="post_type" value="doctor"/>
 				<label for="specialization-filter">Специализация:</label>
 				<select name="specialization" id="specialization-filter">
 					<option value="">Любая</option>
