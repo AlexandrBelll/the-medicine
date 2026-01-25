@@ -68,9 +68,11 @@ get_header(); ?>
 				break;
 		}
 	}
-
+	global $wp_query;
+	$restore_wp_query = $wp_query;
+	
     $doctor_query = new WP_Query($query_args);
-
+	$wp_query = $doctor_query;
     if ($doctor_query->have_posts()) : ?>
 
         <header class="page-header">
@@ -189,30 +191,13 @@ get_header(); ?>
         </div>
 
         <?php
-
-        $pagination_args = [];
-        if (isset($_GET['specialization'])) {
-            $pagination_args['specialization'] = $_GET['specialization'];
-        }
-        if (isset($_GET['city'])) {
-            $pagination_args['city'] = $_GET['city'];
-        }
-        if (isset($_GET['sort'])) {
-            $pagination_args['sort'] = $_GET['sort'];
-        }
-
-
-        the_posts_pagination(array_merge([
-            'prev_text' => __('Предыдущая', 'medicine-theme'),
-            'next_text' => __('Следующая', 'medicine-theme'),
-        ], $pagination_args));
+        the_posts_pagination();
 
         wp_reset_postdata();
-
+        $wp_query = $restore_wp_query;
     else : ?>
 
         <p><?php _e('Врачей не найдено.', 'medicine-theme'); ?></p>
-
     <?php endif; ?>
 	
 
